@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#fbf8f1"/>
+  <line x1="40" y1="200" x2="300" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+  <line x1="40" y1="200" x2="40" y2="20" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- dashed copies make the parallelogram -->
+  <line x1="200" y1="160" x2="260" y2="60" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="100" y1="100" x2="260" y2="60" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- u -->
+  <line x1="40" y1="200" x2="200" y2="160" stroke="#c2410c" stroke-width="4"/>
+  <polygon points="200,160 186,158 190,170" fill="#c2410c"/>
+  <!-- v -->
+  <line x1="40" y1="200" x2="100" y2="100" stroke="#2563eb" stroke-width="4"/>
+  <polygon points="100,100 90,110 101,114" fill="#2563eb"/>
+  <!-- u + v -->
+  <line x1="40" y1="200" x2="260" y2="60" stroke="#1f2a44" stroke-width="4"/>
+  <polygon points="260,60 246,62 252,74" fill="#1f2a44"/>
+  <text x="150" y="196" font-family="sans-serif" font-size="18" fill="#c2410c">u</text>
+  <text x="52" y="140" font-family="sans-serif" font-size="18" fill="#2563eb">v</text>
+  <text x="200" y="88" font-family="sans-serif" font-size="18" fill="#1f2a44">u + v</text>
+</svg>

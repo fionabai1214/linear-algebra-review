@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#fbf8f1"/>
+  <!-- the line W -->
+  <line x1="20" y1="210" x2="300" y2="70" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="270" y="100" font-family="sans-serif" font-size="16" fill="#64748b">W</text>
+  <!-- x -->
+  <line x1="40" y1="200" x2="160" y2="40" stroke="#1f2a44" stroke-width="4"/>
+  <polygon points="160,40 148,48 158,56" fill="#1f2a44"/>
+  <text x="96" y="90" font-family="sans-serif" font-size="18" fill="#1f2a44">x</text>
+  <!-- projection onto W -->
+  <line x1="40" y1="200" x2="200" y2="120" stroke="#c2410c" stroke-width="4"/>
+  <polygon points="200,120 185,121 190,132" fill="#c2410c"/>
+  <text x="120" y="182" font-family="sans-serif" font-size="16" fill="#c2410c">projection of x</text>
+  <!-- orthogonal component -->
+  <line x1="160" y1="40" x2="200" y2="120" stroke="#2563eb" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="186" y="66" font-family="sans-serif" font-size="16" fill="#2563eb">x − proj</text>
+</svg>

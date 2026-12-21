@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformations and Determinants | Linear Algebra Review</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <p>Linear Algebra Review</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Systems &amp; Subspaces</a></li>
+        <li><a href="transformations.html">Transformations &amp; Determinants</a></li>
+        <li><a href="eigen.html">Eigenvalues &amp; Orthogonality</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside>
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#linear">Linear transformations</a></li>
+        <li><a href="#rank">Rank theorem</a></li>
+        <li><a href="#inverse">Inverses and the IMT</a></li>
+        <li><a href="#determinants">Determinants</a></li>
+        <li><a href="#practice">Practice</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <h1 id="top">Part 2: Transformations &amp; Determinants</h1>
+      <p>This page reviews section 2.8 to chapter 4: coordinates, the rank theorem,
+        linear transformations, inverses, and determinants.</p>
+
+      <section id="linear">
+        <h2>Linear transformations</h2>
+        <p>T is linear when T(u + v) = T(u) + T(v) and
+          T(cu) = cT(u). Its standard matrix is
+          A = [T(e<sub>1</sub>) T(e<sub>2</sub>)]: just see where each
+          standard vector goes.</p>
+        <figure>
+          <img src="images/transform.png" srcset="images/transform.png 1x, images/transform@2x.png 2x"
+               width="640" height="320"
+               alt="A square grid before and after a shear transformation. The red vector e1 stays the same and the blue vector e2 tilts to the right.">
+          <figcaption>A shear: e<sub>1</sub> stays put, e<sub>2</sub> moves to [1, 1].</figcaption>
+        </figure>
+        <ul>
+          <li><strong>One-to-one:</strong> a pivot in every column.</li>
+          <li><strong>Onto:</strong> a pivot in every row.</li>
+          <li><strong>Composition:</strong> the matrix of U ∘ T is [U][T], because T acts first.</li>
+        </ul>
+        <p><strong>Common mistake:</strong> Adding a constant (like x<sub>1</sub> + 5),
+          multiplying variables (x<sub>1</sub>x<sub>2</sub>), or squaring makes T not linear. Quick test:
+          T(0) must be 0.</p>
+      </section>
+
+      <section id="rank">
+        <h2>Rank theorem</h2>
+        <p>For an m by n matrix A: rank(A) + dim Nul(A) = n, the number of
+          columns. The rank is the number of pivots, so it can never be bigger than m or n.</p>
+        <p><strong>Common mistake:</strong> Col(A) lives in R<sup>m</sup> (the number of
+          rows), but its dimension is the rank. Do not mix these up.</p>
+      </section>
+
+      <section id="inverse">
+        <h2>Inverses and the Invertible Matrix Theorem</h2>
+        <p>For a 2 by 2 matrix with rows [a, b] and [c, d], the inverse is 1/(ad − bc) times the matrix
+          with rows [d, −b] and [−c, a]. For 3 by 3, row reduce [A | I] until
+          you get [I | A<sup>−1</sup>].</p>
+        <p>For a square matrix, these all mean the same thing: A is invertible, A has n pivots,
+          Nul(A) = {0}, the columns span R<sup>n</sup>, det(A) ≠ 0, and 0 is not an eigenvalue.</p>
+        <p><strong>Common mistake:</strong> (AB)<sup>−1</sup> = B<sup>−1</sup>A<sup>−1</sup>.
+          The order flips.</p>
+      </section>
+
+      <section id="determinants">
+        <h2>Determinants</h2>
+        <figure>
+          <img src="images/area.svg" width="320" height="240"
+               alt="A parallelogram built from vectors u and v, labeled area equals the absolute value of det of u v.">
+          <figcaption>The area of the parallelogram is |det [u v]|.</figcaption>
+        </figure>
+        <ul>
+          <li>Row replacement: det does not change.</li>
+          <li>Row swap: det changes sign.</li>
+          <li>Scaling one row by c: det is multiplied by c. For the whole n by n matrix,
+            det(cA) = c<sup>n</sup> det(A).</li>
+          <li>det(AB) = det(A) det(B), and det(A<sup>−1</sup>) = 1 / det(A).</li>
+          <li>Triangle area = ½ |det [u v]|.</li>
+        </ul>
+        <p><strong>Common mistake:</strong> det(A + B) is usually <em>not</em>
+          det(A) + det(B).</p>
+      </section>
+
+      <section id="practice">
+        <h2>Practice</h2>
+        <div>
+
+          <article>
+            <h3>Problem 1</h3>
+            <p>Is T(x<sub>1</sub>, x<sub>2</sub>) = (x<sub>1</sub> + 3, x<sub>2</sub>) linear?</p>
+            <button class="solution-button">Show Solution</button>
+            <div class="solution">
+              <p>No. T(0, 0) = (3, 0), not (0, 0).</p>
+            </div>
+          </article>
+
+          <article>
+            <h3>Problem 2</h3>
+            <p>Find the standard matrix of rotation by 90° counterclockwise.</p>
+            <button class="solution-button">Show Solution</button>
+            <div class="solution">
+              <p>e<sub>1</sub> goes to [0, 1] and e<sub>2</sub> goes to [−1, 0], so the rows are
+                [0, −1] and [1, 0].</p>
+            </div>
+          </article>
+
+          <article>
+            <h3>Problem 3</h3>
+            <p>Find the inverse of the matrix with rows [3, 1] and [5, 2].</p>
+            <button class="solution-button">Show Solution</button>
+            <div class="solution">
+              <p>det = 3 · 2 − 1 · 5 = 1. The inverse has rows [2, −1] and [−5, 3].</p>
+            </div>
+          </article>
+
+          <article>
+            <h3>Problem 4</h3>
+            <p>A is 3 by 3 with det(A) = 3. Find det(2A) and det(A<sup>−1</sup>).</p>
+            <button class="solution-button">Show Solution</button>
+            <div class="solution">
+              <p>det(2A) = 2<sup>3</sup> · 3 = 24. det(A<sup>−1</sup>) = 1/3.</p>
+            </div>
+          </article>
+
+          <article>
+            <h3>Problem 5</h3>
+            <p>Find the area of the triangle with vertices (0, 0), (3, 1), and (1, 4).</p>
+            <button class="solution-button">Show Solution</button>
+            <div class="solution">
+              <p>det = 3 · 4 − 1 · 1 = 11. Area = ½ · |11| = 5.5.</p>
+            </div>
+          </article>
+
+        </div>
+        <p><a href="#top">Back to top of page</a></p>
+      </section>
+    </main>
+
+  </div>
+
+  <footer>
+    <p>Made by Fiona Bai for reviewing MATH-UA 140 Linear Algebra. All images are made by claude.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
